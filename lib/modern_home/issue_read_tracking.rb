@@ -11,6 +11,7 @@ module ModernHome
     def mark_modern_home_assignment_notice_read
       return unless response.successful? && @issue && User.current.logged?
       return unless @issue.assigned_to == User.current
+      return unless ModernHome::IssueAssignmentNotice.available?
 
       ModernHome::IssueAssignmentNotice
         .where(user_id: User.current.id, issue_id: @issue.id, read_at: nil)

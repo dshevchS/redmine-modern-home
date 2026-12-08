@@ -10,6 +10,7 @@ module ModernHome
 
     def record_modern_home_assignment_notice
       return unless saved_change_to_assigned_to_id?
+      return unless ModernHome::IssueAssignmentNotice.available?
 
       assignee = assigned_to
       notices = ModernHome::IssueAssignmentNotice.where(issue_id: id)

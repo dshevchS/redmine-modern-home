@@ -11,7 +11,7 @@ module ModernHome
       issues = query.issues
 
       unread_issue_ids =
-        if issues.any?
+        if issues.any? && ModernHome::IssueAssignmentNotice.available?
           ModernHome::IssueAssignmentNotice.where(user_id: User.current.id, issue_id: issues.map(&:id), read_at: nil).pluck(:issue_id)
         else
           []

@@ -6,5 +6,13 @@ module ModernHome
 
     belongs_to :issue
     belongs_to :user
+
+    def self.available?
+      return true if @available
+
+      @available = connection.data_source_exists?(table_name)
+    rescue ActiveRecord::NoDatabaseError, ActiveRecord::StatementInvalid
+      false
+    end
   end
 end
