@@ -1,0 +1,61 @@
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'modern_home', plugin: 'modern_home' %>
+  <%= auto_discovery_link_tag(:atom, {controller: 'news', action: 'index', key: User.current.atom_key, format: 'atom'}, title: "#{Setting.app_title}: #{l(:label_news_latest)}") %>
+  <%= auto_discovery_link_tag(:atom, {controller: 'activities', action: 'index', key: User.current.atom_key, format: 'atom'}, title: "#{Setting.app_title}: #{l(:label_activity)}") %>
+<% end %>
+
+<% current_user = User.current %>
+<% welcome_text = Setting.welcome_text %>
+
+<div class="modern-home-dashboard">
+  <section class="modern-home-hero" aria-labelledby="modern-home-title">
+    <div class="modern-home-hero__content">
+      <p class="modern-home-kicker"><%= l(:label_modern_home_hero_kicker) %></p>
+      <h1 id="modern-home-title">
+        <% if current_user.logged? %>
+          <%= l(:label_modern_home_greeting, name: current_user.firstname.presence || current_user.name) %>
+        <% else %>
+          <%= l(:label_modern_home_guest_greeting, app: Setting.app_title) %>
+        <% end %>
+      </h1>
+      <% if welcome_text.present? %>
+        <div class="modern-home-hero__welcome">
+          <%= textilizable welcome_text %>
+        </div>
+      <% end %>
+    </div>
+    <span class="modern-home-hero__accent" aria-hidden="true"></span>
+  </section>
+
+  <% if current_user.logged? %>
+    <section class="modern-home-section" aria-labelledby="modern-home-shortcuts-title">
+      <div class="modern-home-section__heading">
+        <p class="modern-home-kicker"><%= l(:label_modern_home_shortcuts_kicker) %></p>
+        <h2 id="modern-home-shortcuts-title"><%= l(:label_modern_home_shortcuts_title) %></h2>
+      </div>
+      <div class="modern-home-shortcuts">
+        <article class="modern-home-card modern-home-shortcut">
+          <p class="modern-home-card__kicker"><%= l(:label_modern_home_shortcut_personal_kicker) %></p>
+          <h3><%= l(:label_modern_home_my_page) %></h3>
+          <p class="modern-home-card__description"><%= l(:label_modern_home_my_page_description) %></p>
+          <%= link_to l(:label_modern_home_open), my_page_path, class: 'modern-home-pill' %>
+        </article>
+        <article class="modern-home-card modern-home-shortcut">
+          <p class="modern-home-card__kicker"><%= l(:label_modern_home_shortcut_projects_kicker) %></p>
+          <h3><%= l(:label_modern_home_all_projects) %></h3>
+          <p class="modern-home-card__description"><%= l(:label_modern_home_all_projects_description) %></p>
+          <%= link_to l(:label_modern_home_open), projects_path, class: 'modern-home-pill' %>
+        </article>
+        <article class="modern-home-card modern-home-shortcut">
+          <p class="modern-home-card__kicker"><%= l(:label_modern_home_shortcut_issues_kicker) %></p>
+          <h3><%= l(:label_modern_home_my_open_issues) %></h3>
+          <p class="modern-home-card__description"><%= l(:label_modern_home_my_open_issues_description) %></p>
+          <%= link_to l(:label_modern_home_open), issues_path(assigned_to_id: 'me', set_filter: 1), class: 'modern-home-pill' %>
+        </article>
+      </div>
+    </section>
+  <% end %>
+
+  <%= call_hook(:view_welcome_index_left) %>
+  <%= call_hook(:view_welcome_index_right) %>
+</div>

@@ -1,0 +1,329 @@
+.modern-home-dashboard {
+  --modern-home-primary: #00463c;
+  --modern-home-accent: #6db133;
+  --modern-home-warm: #d69c5e;
+  --modern-home-background: #f5f7f6;
+  --modern-home-surface: #ffffff;
+  --modern-home-text: #1d2926;
+  --modern-home-muted: #5a6864;
+  --modern-home-border: #e2e8e5;
+  --modern-home-shadow: 0 10px 28px rgb(0 40 33 / 6%);
+
+  color: var(--modern-home-text);
+  font-family: Inter, "Segoe UI", Roboto, sans-serif;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 12px;
+  background-color: var(--modern-home-background);
+}
+
+.modern-home-dashboard *,
+.modern-home-dashboard *::before,
+.modern-home-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.modern-home-dashboard .modern-home-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 250px;
+  margin: 0 0 2.5rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 12px;
+  background: var(--modern-home-primary);
+  color: #fff;
+}
+
+.modern-home-dashboard .modern-home-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+#content .modern-home-dashboard .modern-home-hero h1 {
+  margin: 0 0 1rem;
+  padding: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+#content .modern-home-dashboard .modern-home-hero .modern-home-kicker {
+  color: var(--modern-home-accent);
+}
+
+#content .modern-home-dashboard .modern-home-hero__welcome,
+#content .modern-home-dashboard .modern-home-hero__welcome p,
+#content .modern-home-dashboard .modern-home-hero__welcome h1,
+#content .modern-home-dashboard .modern-home-hero__welcome h2,
+#content .modern-home-dashboard .modern-home-hero__welcome h3,
+#content .modern-home-dashboard .modern-home-hero__welcome h4,
+#content .modern-home-dashboard .modern-home-hero__welcome h5,
+#content .modern-home-dashboard .modern-home-hero__welcome h6,
+#content .modern-home-dashboard .modern-home-hero__welcome li,
+#content .modern-home-dashboard .modern-home-hero__welcome blockquote,
+#content .modern-home-dashboard .modern-home-hero__welcome a {
+  color: rgb(255 255 255 / 88%);
+}
+
+.modern-home-dashboard .modern-home-hero__welcome {
+  max-width: 680px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+#content .modern-home-dashboard .modern-home-hero__welcome h1,
+#content .modern-home-dashboard .modern-home-hero__welcome h2,
+#content .modern-home-dashboard .modern-home-hero__welcome h3,
+#content .modern-home-dashboard .modern-home-hero__welcome h4,
+#content .modern-home-dashboard .modern-home-hero__welcome h5,
+#content .modern-home-dashboard .modern-home-hero__welcome h6,
+#content .modern-home-dashboard .modern-home-hero__welcome p,
+#content .modern-home-dashboard .modern-home-hero__welcome ul,
+#content .modern-home-dashboard .modern-home-hero__welcome ol,
+#content .modern-home-dashboard .modern-home-hero__welcome blockquote {
+  margin: 0 0 0.75rem;
+}
+
+#content .modern-home-dashboard .modern-home-hero__welcome h1,
+#content .modern-home-dashboard .modern-home-hero__welcome h2,
+#content .modern-home-dashboard .modern-home-hero__welcome h3,
+#content .modern-home-dashboard .modern-home-hero__welcome h4,
+#content .modern-home-dashboard .modern-home-hero__welcome h5,
+#content .modern-home-dashboard .modern-home-hero__welcome h6 {
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+#content .modern-home-dashboard .modern-home-hero__welcome > :last-child {
+  margin-bottom: 0;
+}
+
+#content .modern-home-dashboard .modern-home-hero__welcome .wiki-anchor {
+  display: none;
+}
+
+.modern-home-dashboard .modern-home-hero__accent {
+  position: absolute;
+  right: -5rem;
+  bottom: -8rem;
+  width: 21rem;
+  height: 21rem;
+  border: 2rem solid rgb(109 177 51 / 25%);
+  border-radius: 50%;
+}
+
+.modern-home-dashboard .modern-home-kicker,
+.modern-home-dashboard .modern-home-card__kicker {
+  margin: 0 0 0.55rem;
+  color: var(--modern-home-accent);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.modern-home-dashboard .modern-home-section {
+  margin: 0 0 2.75rem;
+}
+
+.modern-home-dashboard .modern-home-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.modern-home-dashboard .modern-home-section__heading {
+  margin-bottom: 1.1rem;
+}
+
+.modern-home-dashboard .modern-home-section__heading h2 {
+  margin: 0;
+  color: var(--modern-home-primary);
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.modern-home-dashboard .modern-home-shortcuts,
+.modern-home-dashboard .modern-home-projects,
+.modern-home-dashboard .modern-home-news {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.modern-home-dashboard .modern-home-shortcut {
+  display: flex;
+  flex-direction: column;
+}
+
+.modern-home-dashboard .modern-home-shortcut .modern-home-pill {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.modern-home-dashboard .modern-home-card {
+  min-width: 0;
+  padding: 1.4rem;
+  border: 1px solid var(--modern-home-border);
+  border-radius: 12px;
+  background: var(--modern-home-surface);
+  box-shadow: var(--modern-home-shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.modern-home-dashboard .modern-home-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(109 177 51 / 55%);
+  box-shadow: 0 15px 34px rgb(0 40 33 / 11%);
+}
+
+.modern-home-dashboard .modern-home-card h3 {
+  margin: 0 0 0.7rem;
+  color: var(--modern-home-primary);
+  font-size: 1.16rem;
+  line-height: 1.35;
+}
+
+.modern-home-dashboard .modern-home-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.modern-home-dashboard .modern-home-card h3 a:hover,
+.modern-home-dashboard .modern-home-card h3 a:focus {
+  color: var(--modern-home-accent);
+}
+
+.modern-home-dashboard .modern-home-card__description {
+  margin: 0 0 1.15rem;
+  color: var(--modern-home-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.modern-home-dashboard .modern-home-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 2.35rem;
+  padding: 0.48rem 1.1rem;
+  border: 1px solid var(--modern-home-primary);
+  border-radius: 999px;
+  background: var(--modern-home-primary);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.modern-home-dashboard .modern-home-pill:hover,
+.modern-home-dashboard .modern-home-pill:focus {
+  border-color: var(--modern-home-accent);
+  background: var(--modern-home-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.modern-home-dashboard .modern-home-pill:focus-visible {
+  outline: 3px solid var(--modern-home-warm);
+  outline-offset: 3px;
+}
+
+.modern-home-dashboard .modern-home-pill::after {
+  content: "→";
+}
+
+.modern-home-dashboard .modern-home-pill--secondary {
+  border-color: var(--modern-home-border);
+  background: #fff;
+  color: var(--modern-home-primary);
+}
+
+.modern-home-dashboard .modern-home-project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.modern-home-dashboard .modern-home-project {
+  display: flex;
+  flex-direction: column;
+}
+
+.modern-home-dashboard .modern-home-project__actions:empty {
+  display: none;
+}
+
+.modern-home-dashboard .modern-home-news-item__date {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(214 156 94 / 16%);
+  color: var(--modern-home-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.modern-home-dashboard .modern-home-news-item__date time {
+  white-space: nowrap;
+}
+
+.modern-home-dashboard .modern-home-news__all {
+  margin-top: 1rem;
+  padding-inline-end: 0.35rem;
+  text-align: right;
+}
+
+.modern-home-dashboard .modern-home-empty {
+  margin: 0;
+  padding: 1.25rem 1.4rem;
+  border: 1px dashed var(--modern-home-border);
+  border-radius: 12px;
+  color: var(--modern-home-muted);
+}
+
+@media (max-width: 1100px) {
+  .modern-home-dashboard .modern-home-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modern-home-dashboard .modern-home-projects,
+  .modern-home-dashboard .modern-home-news {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .modern-home-dashboard .modern-home-hero {
+    min-height: 210px;
+    padding: 1.5rem;
+  }
+
+  .modern-home-dashboard .modern-home-shortcuts,
+  .modern-home-dashboard .modern-home-projects,
+  .modern-home-dashboard .modern-home-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modern-home-dashboard .modern-home-card {
+    padding: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-home-dashboard .modern-home-card,
+  .modern-home-dashboard .modern-home-pill {
+    transition: none;
+  }
+}
