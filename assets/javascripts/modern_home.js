@@ -32,8 +32,52 @@
     });
   };
 
+  const initColorPreferencePicker = () => {
+    const select = document.querySelector('select[data-modern-home-color-select]');
+    const swatches = Array.from(document.querySelectorAll('[data-modern-home-swatch]'));
+    if (!select || swatches.length === 0) return;
+
+    const applyPreview = key => {
+      const swatch = swatches.find(btn => btn.dataset.modernHomeSwatch === key);
+      swatches.forEach(btn => btn.classList.toggle('is-active', btn === swatch));
+      if (!swatch) return;
+
+      const root = document.documentElement;
+      const hex = swatch.dataset.hex;
+      const rgb = swatch.dataset.rgb;
+      const accentHex = swatch.dataset.accentHex;
+      const headerHover = swatch.dataset.headerHover;
+      const heroKicker = swatch.dataset.heroKicker;
+      const heroRing = swatch.dataset.heroRing;
+
+      root.style.setProperty('--corporate-primary-rgb', rgb);
+      root.style.setProperty('--corporate-primary', hex);
+      root.style.setProperty('--corporate-accent', accentHex);
+      root.style.setProperty('--corporate-soft', `rgba(${rgb}, 0.07)`);
+      root.style.setProperty('--corporate-shadow', `0 8px 24px rgba(${rgb}, 0.08)`);
+      root.style.setProperty('--corporate-header-hover', headerHover);
+      root.style.setProperty('--color-current-marker', accentHex);
+      root.style.setProperty('--user-main-color', hex);
+      root.style.setProperty('--user-main-color-rgb', rgb);
+      root.style.setProperty('--user-accent-color', accentHex);
+      root.style.setProperty('--user-hero-kicker', heroKicker);
+      root.style.setProperty('--user-hero-ring', heroRing);
+    };
+
+    swatches.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.modernHomeSwatch;
+        select.value = key;
+        applyPreview(key);
+      });
+    });
+
+    select.addEventListener('change', () => applyPreview(select.value));
+  };
+
   const initialize = () => {
     setDefaultAssignee();
+    initColorPreferencePicker();
 
     const content = document.querySelector('#content') || document.body;
     if (document.body.classList.contains('controller-issues') &&

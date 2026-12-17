@@ -1,6 +1,15 @@
 # frozen_string_literal: true
 
+require_relative 'modern_home/corporate_colors'
+require_relative 'modern_home/user_preference_patch'
 require_relative 'modern_home/issue_assignment_tracking'
+require_relative 'modern_home/issue_done_ratio_status'
 require_relative 'modern_home/issue_read_tracking'
 require_relative 'modern_home/my_helper_patch'
 require_relative 'modern_home/view_hooks'
+require_relative 'modern_home/previews/zip_reader'
+require_relative 'modern_home/previews/msg_reader'
+require_relative 'modern_home/previews/email_preview'
+require_relative 'modern_home/previews/office_preview'
+require_relative 'modern_home/previews/pdf_preview'
+require_relative 'modern_home/attachment_preview'

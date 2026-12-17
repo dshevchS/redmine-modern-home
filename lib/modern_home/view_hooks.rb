@@ -2,8 +2,15 @@
 
 module ModernHome
   class ViewHooks < Redmine::Hook::ViewListener
+    render_on :view_my_account_preferences, partial: 'hooks/modern_home/my_account_preferences'
+
     def view_layouts_base_html_head(_context = {})
-      javascript_include_tag 'modern_home', plugin: 'modern_home' if User.current.logged?
+      return unless User.current.logged?
+
+      tags = [javascript_include_tag('modern_home', plugin: 'modern_home')]
+      color_entry = ModernHome::CorporateColors.for_user(User.current)
+      tags << content_tag(:style, ModernHome::CorporateColors.css_rules_for(color_entry).html_safe, id: 'modern-home-user-color')
+      safe_join(tags, "\n")
     end
 
     def view_issues_form_details_bottom(context = {})

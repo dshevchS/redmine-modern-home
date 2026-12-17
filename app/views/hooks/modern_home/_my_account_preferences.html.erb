@@ -1,0 +1,60 @@
+<% user = local_assigns[:user] || @user || User.current %>
+<% if user&.pref %>
+  <style>
+    .modern-home-color-picker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .modern-home-color-swatch {
+      box-sizing: border-box;
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      padding: 0;
+      border: 2px solid rgba(0, 0, 0, 0.18);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    }
+    .modern-home-color-swatch:hover,
+    .modern-home-color-swatch:focus-visible {
+      transform: scale(1.08);
+      border-color: #1d2926;
+      outline: none;
+    }
+    .modern-home-color-swatch.is-active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px #1d2926;
+    }
+  </style>
+  <%= labelled_fields_for :pref, user.pref do |pref_fields| %>
+    <% current_key = user.pref.modern_home_main_color %>
+    <% color_options = ModernHome::CorporateColors::PALETTE.map { |key, cfg| [l(cfg[:label_key]), key] } %>
+    <p class="modern-home-pref-row">
+      <%= pref_fields.select :modern_home_main_color,
+                             options_for_select(color_options, current_key),
+                             { label: :field_modern_home_main_color },
+                             data: { modern_home_color_select: 'true' } %>
+      <br>
+      <span class="modern-home-color-picker" role="group" aria-label="<%= l(:field_modern_home_main_color) %>">
+        <% ModernHome::CorporateColors::PALETTE.each do |key, cfg| %>
+          <button type="button"
+                  class="modern-home-color-swatch <%= 'is-active' if key == current_key %>"
+                  style="background-color: <%= cfg[:hex] %>;"
+                  title="<%= l(cfg[:label_key]) %>"
+                  aria-label="<%= l(cfg[:label_key]) %>"
+                  data-modern-home-swatch="<%= key %>"
+                  data-hex="<%= cfg[:hex] %>"
+                  data-rgb="<%= cfg[:rgb] %>"
+                  data-accent-hex="<%= cfg[:accent_hex] %>"
+                  data-header-hover="<%= cfg[:header_hover] %>"
+                  data-hero-kicker="<%= cfg[:hero_kicker] %>"
+                  data-hero-ring="<%= cfg[:hero_ring] %>"></button>
+        <% end %>
+      </span>
+    </p>
+  <% end %>
+<% end %>

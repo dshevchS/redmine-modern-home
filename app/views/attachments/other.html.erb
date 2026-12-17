@@ -1,0 +1,346 @@
+<% preview = ModernHome::AttachmentPreview.build(@attachment) %>
+<%= render :layout => 'layouts/file' do %>
+  <% if preview.present? %>
+    <style>
+      .modern-home-preview {
+        border: 1px solid rgba(112, 113, 115, 0.28);
+        border-radius: 4px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .modern-home-preview-notice {
+        margin: 0;
+        padding: 8px 12px;
+        border-bottom: 1px solid rgba(112, 113, 115, 0.22);
+        background: rgba(var(--corporate-primary-rgb, 0, 70, 60), 0.06);
+        color: var(--corporate-primary, #00463c);
+        font-size: 12px;
+      }
+      .modern-home-email-meta {
+        width: 100%;
+        border-collapse: collapse;
+        border-bottom: 1px solid rgba(112, 113, 115, 0.24);
+        background: #f8faf9;
+        font-size: 13px;
+      }
+      .modern-home-email-meta th {
+        width: 110px;
+        padding: 6px 12px;
+        color: #5a6864;
+        font-weight: 600;
+        text-align: left;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      .modern-home-email-meta td {
+        padding: 6px 12px;
+        color: #1d2926;
+        word-break: break-word;
+      }
+      .modern-home-email-att-badge {
+        display: inline-block;
+        margin: 2px 6px 2px 0;
+        padding: 2px 8px;
+        border: 1px solid rgba(112, 113, 115, 0.3);
+        border-radius: 3px;
+        background: #ffffff;
+        font-size: 12px;
+      }
+      .modern-home-email-body,
+      .modern-home-doc-body {
+        padding: 18px 22px;
+        color: #1d2926;
+        font-size: 14px;
+        line-height: 1.55;
+        overflow-x: auto;
+      }
+      .modern-home-email-body img,
+      .modern-home-doc-body img {
+        max-width: 100%;
+        height: auto;
+      }
+      .modern-home-email-text,
+      .modern-home-large-text {
+        margin: 0;
+        padding: 16px 18px;
+        background: #ffffff;
+        color: #1d2926;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 72vh;
+        overflow: auto;
+      }
+      .modern-home-sheet-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 8px 10px 0;
+        border-bottom: 1px solid rgba(112, 113, 115, 0.24);
+        background: #f5f7f6;
+      }
+      .modern-home-sheet-tab {
+        padding: 5px 12px;
+        border: 1px solid rgba(112, 113, 115, 0.28);
+        border-bottom: 0;
+        border-radius: 4px 4px 0 0;
+        background: #e9eeec;
+        color: #3e3e40;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .modern-home-sheet-tab.is-active {
+        background: #ffffff;
+        color: var(--corporate-primary, #00463c);
+        box-shadow: inset 0 2px 0 var(--corporate-primary, #00463c);
+      }
+      .modern-home-sheet-wrap {
+        max-height: 72vh;
+        overflow: auto;
+      }
+      .modern-home-sheet-table {
+        width: max-content;
+        min-width: 100%;
+        margin: 0 !important;
+        border-collapse: collapse !important;
+        border-radius: 0 !important;
+        font-size: 12.5px;
+      }
+      .modern-home-sheet-table th,
+      .modern-home-sheet-table td {
+        padding: 4px 8px !important;
+        border: 1px solid rgba(112, 113, 115, 0.22) !important;
+        text-align: left !important;
+        vertical-align: top !important;
+        white-space: pre-wrap;
+        max-width: 360px;
+      }
+      .modern-home-sheet-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #f1f4f3 !important;
+        color: #3e3e40 !important;
+        font-weight: 600;
+        text-align: center !important;
+      }
+      .modern-home-sheet-table tbody th.row-num {
+        width: 36px;
+        background: #f8faf9;
+        color: #707173;
+        font-weight: 500;
+        text-align: right !important;
+        user-select: none;
+      }
+      .modern-home-doc-table {
+        margin: 12px 0;
+        border-collapse: collapse;
+      }
+      .modern-home-doc-table td {
+        padding: 5px 9px !important;
+        border: 1px solid rgba(112, 113, 115, 0.28) !important;
+      }
+      .modern-home-slides {
+        display: grid;
+        gap: 14px;
+        padding: 16px;
+        background: #f5f7f6;
+      }
+      .modern-home-slide {
+        padding: 16px 20px;
+        border: 1px solid rgba(112, 113, 115, 0.26);
+        border-radius: 4px;
+        background: #ffffff;
+      }
+      .modern-home-slide-num {
+        display: inline-block;
+        margin-bottom: 6px;
+        padding: 2px 7px;
+        border-radius: 3px;
+        background: var(--corporate-primary, #00463c);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .modern-home-slide h3 {
+        margin: 0 0 8px;
+        color: var(--corporate-primary, #00463c);
+      }
+      .modern-home-slide ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+    </style>
+
+    <div class="modern-home-preview">
+      <% case preview[:kind] %>
+      <% when :email %>
+        <table class="modern-home-email-meta">
+          <% if preview[:subject].present? %>
+            <tr>
+              <th><%= l(:field_subject) %>:</th>
+              <td><strong><%= preview[:subject] %></strong></td>
+            </tr>
+          <% end %>
+          <% if preview[:from].present? %>
+            <tr>
+              <th><%= l(:label_modern_home_email_from) %>:</th>
+              <td><%= preview[:from] %></td>
+            </tr>
+          <% end %>
+          <% if preview[:to].present? %>
+            <tr>
+              <th><%= l(:label_modern_home_email_to) %>:</th>
+              <td><%= preview[:to] %></td>
+            </tr>
+          <% end %>
+          <% if preview[:cc].present? %>
+            <tr>
+              <th><%= l(:label_modern_home_email_cc) %>:</th>
+              <td><%= preview[:cc] %></td>
+            </tr>
+          <% end %>
+          <% if preview[:date].present? %>
+            <tr>
+              <th><%= l(:label_date) %>:</th>
+              <td><%= preview[:date].respond_to?(:strftime) ? format_time(preview[:date]) : preview[:date].to_s %></td>
+            </tr>
+          <% end %>
+          <% if preview[:attachments].present? %>
+            <tr>
+              <th><%= l(:label_attachment_plural) %>:</th>
+              <td>
+                <% preview[:attachments].each do |att| %>
+                  <span class="modern-home-email-att-badge">
+                    <%= att[:filename] %><%= " (#{number_to_human_size(att[:size])})" if att[:size].to_i > 0 %>
+                  </span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+        <% if preview[:html_body].present? %>
+          <div class="modern-home-email-body"><%= preview[:html_body].html_safe %></div>
+        <% elsif preview[:text_body].present? %>
+          <pre class="modern-home-email-text"><%= preview[:text_body] %></pre>
+        <% end %>
+
+      <% when :spreadsheet %>
+        <% sheets = preview[:sheets] %>
+        <% if sheets.size > 1 %>
+          <div class="modern-home-sheet-tabs" role="tablist">
+            <% sheets.each_with_index do |sheet, idx| %>
+              <button type="button"
+                      class="modern-home-sheet-tab <%= 'is-active' if idx == 0 %>"
+                      data-modern-home-sheet-tab="<%= idx %>">
+                <%= sheet[:name] %>
+              </button>
+            <% end %>
+          </div>
+        <% end %>
+        <% sheets.each_with_index do |sheet, idx| %>
+          <div class="modern-home-sheet-panel" data-modern-home-sheet-panel="<%= idx %>" style="<%= 'display:none;' if idx > 0 %>">
+            <% if sheet[:truncated] %>
+              <p class="modern-home-preview-notice"><%= l(:label_modern_home_preview_truncated_rows, count: ModernHome::Previews::OfficePreview::MAX_ROWS) %></p>
+            <% end %>
+            <% if sheet[:rows].empty? %>
+              <p class="nodata" style="margin:12px;"><%= l(:label_no_data) %></p>
+            <% else %>
+              <div class="modern-home-sheet-wrap">
+                <table class="list modern-home-sheet-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <% sheet[:col_count].times do |cidx| %>
+                        <th><%= ModernHome::Previews::OfficePreview.col_letter(cidx) %></th>
+                      <% end %>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% sheet[:rows].each_with_index do |row, ridx| %>
+                      <tr>
+                        <th class="row-num"><%= ridx + 1 %></th>
+                        <% row.each do |cell_val| %>
+                          <td><%= cell_val %></td>
+                        <% end %>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+        <% if sheets.size > 1 %>
+          <script>
+            (() => {
+              const tabs = document.querySelectorAll('[data-modern-home-sheet-tab]');
+              const panels = document.querySelectorAll('[data-modern-home-sheet-panel]');
+              tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                  const target = tab.dataset.modernHomeSheetTab;
+                  tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+                  panels.forEach(p => {
+                    p.style.display = p.dataset.modernHomeSheetPanel === target ? '' : 'none';
+                  });
+                });
+              });
+            })();
+          </script>
+        <% end %>
+
+      <% when :document %>
+        <div class="modern-home-doc-body">
+          <%= preview[:html].html_safe %>
+        </div>
+
+      <% when :presentation %>
+        <div class="modern-home-slides">
+          <% preview[:slides].each do |slide| %>
+            <section class="modern-home-slide">
+              <span class="modern-home-slide-num"><%= l(:label_modern_home_slide_number, number: slide[:number]) %></span>
+              <% if slide[:title].present? %>
+                <h3><%= slide[:title] %></h3>
+              <% end %>
+              <% if slide[:lines].any? %>
+                <ul>
+                  <% slide[:lines].each do |line| %>
+                    <li><%= line %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </section>
+          <% end %>
+        </div>
+
+      <% when :large_text %>
+        <% if preview[:truncated] %>
+          <p class="modern-home-preview-notice"><%= l(:label_modern_home_preview_truncated_size) %></p>
+        <% end %>
+        <pre class="modern-home-large-text"><%= preview[:text] %></pre>
+      <% end %>
+    </div>
+  <% else %>
+    <% kind = if @attachment.is_video?
+         'video'
+       elsif @attachment.is_audio?
+         'audio'
+       end %>
+
+    <%= render :partial => "common/other",
+               :locals => {
+                 :kind => kind,
+                 :path => download_named_attachment_url(@attachment, @attachment.filename),
+                 :download_link => link_to_attachment(
+                                     @attachment,
+                                     :text => l(:label_no_preview_download),
+                                     :icon => 'download',
+                                     :download => true,
+                                     :class => 'icon icon-download'
+                                   )
+               } %>
+  <% end %>
+<% end %>

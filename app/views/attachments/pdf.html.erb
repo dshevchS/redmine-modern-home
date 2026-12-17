@@ -1,0 +1,139 @@
+<% pdf_info = ModernHome::Previews::PdfPreview.ensure_pages(@attachment) %>
+<% raw_pdf_path = download_named_attachment_path(@attachment, @attachment.filename) %>
+<%= render :layout => 'layouts/file' do %>
+  <% if pdf_info %>
+    <style>
+      .modern-home-pdf-viewer {
+        border: 1px solid rgba(112, 113, 115, 0.28);
+        border-radius: 4px;
+        overflow: hidden;
+        background: #e9eeec;
+      }
+      .modern-home-pdf-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid rgba(112, 113, 115, 0.26);
+        background: #f8faf9;
+        font-size: 13px;
+      }
+      .modern-home-pdf-controls {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .modern-home-pdf-btn {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 26px;
+        padding: 0 8px;
+        border: 1px solid rgba(112, 113, 115, 0.34);
+        border-radius: 3px;
+        background: #ffffff;
+        color: #1d2926;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .modern-home-pdf-btn:hover {
+        border-color: var(--wisag-blau, #007cc3);
+        color: var(--wisag-blau, #007cc3);
+      }
+      .modern-home-pdf-zoom-label {
+        min-width: 46px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .modern-home-pdf-canvas {
+        max-height: 78vh;
+        overflow: auto;
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      .modern-home-pdf-page {
+        box-sizing: border-box;
+        width: var(--pdf-page-width, 860px);
+        max-width: 100%;
+        margin: 0;
+        background: #ffffff;
+        border: 1px solid rgba(112, 113, 115, 0.26);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.09);
+      }
+      .modern-home-pdf-page img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .modern-home-pdf-page figcaption {
+        padding: 4px 10px;
+        border-top: 1px solid rgba(112, 113, 115, 0.16);
+        background: #f8faf9;
+        color: #5a6864;
+        font-size: 11.5px;
+        text-align: right;
+      }
+    </style>
+
+    <div class="modern-home-pdf-viewer" id="modern-home-pdf-viewer">
+      <div class="modern-home-pdf-toolbar">
+        <span>
+          <strong><%= l(:label_modern_home_pdf_pages, count: pdf_info[:page_count]) %></strong>
+        </span>
+        <div class="modern-home-pdf-controls">
+          <button type="button" class="modern-home-pdf-btn" data-pdf-zoom="-1" title="Zoom -">&minus;</button>
+          <span class="modern-home-pdf-zoom-label" data-pdf-zoom-label>100%</span>
+          <button type="button" class="modern-home-pdf-btn" data-pdf-zoom="1" title="Zoom +">+</button>
+          <%= link_to sprite_icon('maximize', l(:label_open_in_full_view)), raw_pdf_path, class: 'modern-home-pdf-btn icon icon-maximize', target: '_blank', rel: 'noopener' %>
+        </div>
+      </div>
+
+      <div class="modern-home-pdf-canvas">
+        <% (1..pdf_info[:page_count]).each do |page_num| %>
+          <figure class="modern-home-pdf-page">
+            <img src="<%= modern_home_pdf_page_path(@attachment, page_num) %>"
+                 alt="<%= "#{@attachment.filename} - #{page_num}" %>"
+                 loading="<%= page_num <= 2 ? 'eager' : 'lazy' %>">
+            <figcaption><%= "#{page_num} / #{pdf_info[:page_count]}" %></figcaption>
+          </figure>
+        <% end %>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const viewer = document.getElementById('modern-home-pdf-viewer');
+        if (!viewer) return;
+        const label = viewer.querySelector('[data-pdf-zoom-label]');
+        const pages = viewer.querySelectorAll('.modern-home-pdf-page');
+        const baseWidth = 860;
+        let zoom = 100;
+
+        const updateZoom = next => {
+          zoom = Math.min(180, Math.max(50, next));
+          const px = Math.round((baseWidth * zoom) / 100);
+          viewer.style.setProperty('--pdf-page-width', `${px}px`);
+          pages.forEach(p => { p.style.maxWidth = zoom > 100 ? 'none' : '100%'; });
+          if (label) label.textContent = `${zoom}%`;
+        };
+
+        viewer.querySelectorAll('[data-pdf-zoom]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            updateZoom(zoom + Number(btn.dataset.pdfZoom) * 20);
+          });
+        });
+      })();
+    </script>
+  <% else %>
+    <%= render :partial => 'common/pdf', :locals => {:path => raw_pdf_path} %>
+  <% end %>
+<% end %>

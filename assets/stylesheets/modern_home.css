@@ -1,13 +1,15 @@
 .modern-home-dashboard {
-  --modern-home-primary: #00463c;
-  --modern-home-accent: #6db133;
+  --modern-home-primary: var(--user-main-color, #00463c);
+  --modern-home-accent: var(--user-accent-color, #6db133);
+  --modern-home-hero-kicker: var(--user-hero-kicker, #6db133);
+  --modern-home-hero-ring: var(--user-hero-ring, rgb(109 177 51 / 25%));
   --modern-home-warm: #d69c5e;
   --modern-home-background: #f5f7f6;
   --modern-home-surface: #ffffff;
   --modern-home-text: #1d2926;
   --modern-home-muted: #5a6864;
   --modern-home-border: #e2e8e5;
-  --modern-home-shadow: 0 10px 28px rgb(0 40 33 / 6%);
+  --modern-home-shadow: 0 10px 28px rgba(var(--user-main-color-rgb, 0, 40, 33), 0.06);
 
   color: var(--modern-home-text);
   font-family: Inter, "Segoe UI", Roboto, sans-serif;
@@ -51,7 +53,7 @@
 }
 
 #content .modern-home-dashboard .modern-home-hero .modern-home-kicker {
-  color: var(--modern-home-accent);
+  color: var(--modern-home-hero-kicker);
 }
 
 #content .modern-home-dashboard .modern-home-hero__welcome,
@@ -113,7 +115,7 @@
   bottom: -8rem;
   width: 21rem;
   height: 21rem;
-  border: 2rem solid rgb(109 177 51 / 25%);
+  border: 2rem solid var(--modern-home-hero-ring);
   border-radius: 50%;
 }
 
@@ -178,8 +180,8 @@
 
 .modern-home-dashboard .modern-home-card:hover {
   transform: translateY(-3px);
-  border-color: rgb(109 177 51 / 55%);
-  box-shadow: 0 15px 34px rgb(0 40 33 / 11%);
+  border-color: var(--modern-home-primary);
+  box-shadow: 0 15px 34px rgba(var(--user-main-color-rgb, 0, 40, 33), 0.11);
 }
 
 .modern-home-dashboard .modern-home-card h3 {

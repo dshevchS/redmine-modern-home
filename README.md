@@ -1,14 +1,21 @@
 # Modern Home Dashboard (Redmine 7 Plugin)
 
-Modernes Startseiten-Dashboard und ungelesene Ticket-Hervorhebung auf „Meine Seite“ für **Redmine 7.0+**.
+Modernes Startseiten-Dashboard, persönliche Profil-Farbeinstellungen, Status-Automatik und integrierte Datei-Vorschau für **Redmine 7.0+**.
 
 > Passendes Theme: [dshevchS/redmine-corporate-modern-theme](https://github.com/dshevchS/redmine-corporate-modern-theme)
 
 ## Features
 
 - **Startseiten-Dashboard** (`welcome/index`) mit Begrüßung, Willkommenstext und 3 Schnellzugriff-Kacheln (*Meine Seite*, *Alle Projekte*, *Meine offenen Tickets*).
+- **Persönliche Hauptfarbe pro Benutzer** (*Mein Konto → Einstellungen*): Jeder Benutzer kann seine eigene Hauptfarbe aus den **Corporate-Design-Farben** wählen (inkl. Live-Vorschau) – wirkt auf Redmine und die Startseite nur im eigenen Profil.
 - **Ungelesene Ticket-Zuweisungen** auf *Meine Seite*: Neu zugewiesene Tickets werden hervorgehoben, bis sie geöffnet wurden.
 - **Standard-Zuweisung**: Beim Anlegen eines neuen Tickets wird der aktuell angemeldete Benutzer automatisch als Bearbeiter vorausgewählt (sofern zuweisbar).
+- **100-%-Status-Automatik**: Wird `% erledigt` bei einem offenen Ticket auf `100 %` gesetzt, wechselt der Status automatisch auf *Erledigt* (bzw. *Gelöst* / `is_closed = false`), ohne das Ticket bereits zu schließen.
+- **Integrierte Datei-Vorschau (Plug & Play, ohne Zusatz-Gems)**:
+  - **PDF (`.pdf`)**: Mehrseitiger Viewer mit Zoom (`−` / `100 %` / `+`), unabhängig von Browser-PDF-Richtlinien (nutzt Ghostscript `gs`).
+  - **Outlook- & Standard-E-Mails (`.msg`, `.eml`)**: Kopfzeilen (*Betreff, Von, An, Cc, Datum*), enthaltene Anhänge und bereinigter HTML-/Text-Body inkl. Inline-Bildern.
+  - **Office-Dokumente (`.xlsx`, `.ods`, `.docx`, `.odt`, `.pptx`)**: Excel-Tabellen mit Blatt-Reitern, Word-Dokumente inkl. Tabellen/Bildern und PowerPoint-Folien.
+  - **Große Text-, Log- & CSV-Dateien (`> 512 KB`)**.
 
 ## Installation (Plug & Play)
 
