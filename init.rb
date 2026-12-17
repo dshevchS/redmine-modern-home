@@ -4,7 +4,11 @@ require_relative 'lib/modern_home'
 
 Redmine::Plugin.register :modern_home do
   name 'Modern Home Dashboard'
+  author 'Denys Shevchenko'
+  description 'Modernes Startseiten-Dashboard mit Schnellzugriff, Hervorhebung ungelesener Tickets auf „Meine Seite“ und automatischer Bearbeiter-Vorauswahl.'
   version '0.1.0'
+  url 'https://github.com/dshevchS/redmine-modern-home'
+  author_url 'https://github.com/dshevchS'
   requires_redmine '7.0.0'
 end
 
